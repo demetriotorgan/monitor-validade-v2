@@ -1,0 +1,68 @@
+.resumo-dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.resumo-dashboard > div {
+  box-sizing: border-box;
+  min-height: 96px;
+  padding: 12px;
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.resumo-dashboard svg {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 2px;
+}
+
+.resumo-dashboard small {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.resumo-dashboard h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* Vence hoje: fundo azul e conteúdo branco */
+.venceHoje-dashboard {
+  background-color: var(--cor-primaria);
+  color: #fff;
+}
+
+.venceHoje-dashboard h1{
+    color: #fff;
+}
+
+/* Em alerta: fundo azul-claro e conteúdo azul */
+.emAlerta-dashboard {
+  background-color: var(--cor-primaria-clara);
+  color: var(--cor-primaria);
+}
+
+.emAlerta-dashboard h1{
+    color: var(--cor-primaria);
+}
+
+.vencido-dashboard{
+  background-color: #fff;
+  color: var(--cor-primaria);
+  border: 1px solid var(--cor-primaria);
+}
+
+.vencido-dashboard h1{
+  color: var(--cor-primaria);
+}

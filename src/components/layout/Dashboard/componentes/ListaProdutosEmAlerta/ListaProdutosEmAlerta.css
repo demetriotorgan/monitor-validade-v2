@@ -1,0 +1,106 @@
+
+
+/* --------- Produtos em alerta ---------- */
+.produtos-alerta {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px 8px;
+  color: #0f2c66;
+  background: #fff;
+  border: 1px solid #eef2f7;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 44, 102, 0.09);
+  font-family: inherit;
+  margin-bottom: 15px;
+}
+
+.produtos-alerta__cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  color: var(--cor-primaria);
+}
+
+.produtos-alerta__cabecalho h2 {
+  margin: 0;
+  color: #0f2c66;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.produtos-alerta__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.produtos-alerta__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 5px 2px;
+  border-bottom: 1px solid #edf1f7;
+  font-size: 0.82rem;
+}
+
+.produtos-alerta__icone-produto {
+  flex: 0 0 auto;
+  color: var(--cor-primaria);
+}
+
+.produtos-alerta__nome {
+  color: #0f2c66;
+  font-weight: 500;
+}
+
+.produtos-alerta__prazo {
+  color: var(--cor-primaria);
+}
+
+.produtos-alerta__indicador {
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  flex: 0 0 auto;
+  background-color: var(--cor-primaria);
+  border-radius: 50%;
+}
+
+.produtos-alerta__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0 2px;
+  color: var(--cor-primaria);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.produtos-alerta__link:hover {
+  color: var(--cor-primaria-escura);
+}
+
+.produtos-alerta__link:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (max-width: 420px) {
+  .produtos-alerta__item {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  .produtos-alerta__prazo {
+    margin-left: 28px;
+  }
+
+  .produtos-alerta__indicador {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,92 @@
+/* --------Tabela Vence hoje----------- */
+.vence-hoje-card {
+          width: 100%;
+          box-sizing: border-box;
+          padding: 12px 14px 10px;
+          color: #0f2c66;
+          background: #fff;
+          border: 1px solid #eef2f7;
+          border-radius: 14px;
+          box-shadow: 0 3px 12px rgba(15, 44, 102, 0.09);
+          font-family: inherit;
+          margin-bottom: 15px;
+          margin-top: 15px;
+        }
+
+        .vence-hoje-card__cabecalho {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          color: var(--cor-primaria);
+          margin-bottom: 4px;
+        }
+
+        .vence-hoje-card__cabecalho h2 {
+          margin: 0;
+          color: #0f2c66;
+          font-size: 0.95rem;
+          font-weight: 700;
+        }
+
+        .vence-hoje-card__lista {
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+
+        .vence-hoje-card__item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          min-height: 34px;
+          padding: 5px 2px;
+          border-bottom: 1px solid #edf1f7;
+          font-size: 0.82rem;
+        }
+
+        .vence-hoje-card__item > svg {
+          flex: 0 0 auto;
+          color: var(--cor-primaria);
+        }
+
+        .vence-hoje-card__nome {
+          color: #0f2c66;
+          font-weight: 500;
+        }
+
+        .vence-hoje-card__status {
+          color: var(--cor-primaria);
+          white-space: nowrap;
+        }
+
+        .vence-hoje-card__link {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          padding: 9px 0 2px;
+          color: var(--cor-primaria);
+          font-size: 0.85rem;
+          font-weight: 700;
+          text-decoration: none;
+        }
+
+        .vence-hoje-card__link:hover {
+          color: var(--cor-primaria-escura);
+        }
+
+        .vence-hoje-card__link:focus-visible {
+          outline: 2px solid var(--cor-primaria);
+          outline-offset: 3px;
+          border-radius: 4px;
+        }
+
+        @media (max-width: 360px) {
+          .vence-hoje-card__item {
+            flex-wrap: wrap;
+          }
+
+          .vence-hoje-card__status {
+            margin-left: 28px;
+          }
+        }

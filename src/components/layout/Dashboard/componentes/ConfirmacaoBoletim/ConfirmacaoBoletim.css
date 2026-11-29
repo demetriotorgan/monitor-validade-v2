@@ -1,0 +1,33 @@
+.confirmacao-boletim {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  color: var(--cor-primaria);
+  background-color: var(--cor-primaria-clara);
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.confirmacao-boletim__icone {
+  flex: 0 0 auto;
+}
+
+.confirmacao-boletim__mensagem {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 360px) {
+  .confirmacao-boletim {
+    align-items: flex-start;
+  }
+
+  .confirmacao-boletim__mensagem {
+    font-size: 0.78rem;
+  }
+}
