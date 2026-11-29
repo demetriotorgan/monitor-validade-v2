@@ -13,7 +13,7 @@ const Spinner = ({loading}: SpinnerProps) => {
         className="spinner-overlay"
         role="status"
         aria-live="polite"
-        aria-label="Salvando dados, por favor aguarde..."
+        aria-label="Carregando, por favor aguarde..."
     >
         <div className="spinner-circle"/>
 

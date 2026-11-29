@@ -2,29 +2,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import api from '../services/api';
 import axios from 'axios';
-
-export interface ProdutoBuscado {
-  _id: string;
-  codigoBarras: string;
-  nome: string;
-  criadoEm: string;
-  atualizadoEm: string;
-}
-
-interface BuscarProdutosResponse {
-  sucesso: boolean;
-  dados: ProdutoBuscado[];
-}
-
-export type StatusBusca = 'idle' | 'loading' | 'success' | 'error';
-
-interface UseBuscarProdutosReturn {
-  termo: string;
-  setTermo: (termo: string) => void;
-  produtos: ProdutoBuscado[];
-  status: StatusBusca;
-  mensagem: string;
-}
+import type { BuscarProdutosResponse, ProdutoBuscado, StatusBusca, UseBuscarProdutosReturn } from '../types/produto.types';
 
 const DEBOUNCE_MS = 400;
 

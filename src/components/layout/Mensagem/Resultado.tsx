@@ -1,7 +1,7 @@
 import { CheckCircle2, CircleAlert } from 'lucide-react';
 import './Resultado.css'
 
-type TipoResultado = 'sucesso' | 'erro'
+export type TipoResultado = 'sucesso' | 'erro'
 
 interface ResultadoProps {
   mensagem:string;
