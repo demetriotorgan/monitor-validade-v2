@@ -1,31 +1,48 @@
 import { ArrowRight, Box, Clock3 } from 'lucide-react'
 import './ListaVenceHoje.css'
-import { produtos } from '../../dados.dashboard'
 import { Link } from 'react-router-dom'
+import type { RegistroValidade } from '../../../../../types/registroValidade.types'
 
-const ListaVenceHoje = () => {
+interface ListaVenceHojeProps {
+  vencemHoje: RegistroValidade[];
+  carregandoListaVenceHoje: boolean;
+}
+
+const ListaVenceHoje = ({ vencemHoje,carregandoListaVenceHoje }: ListaVenceHojeProps) => {
   return (
     <section className="vence-hoje-card" aria-labelledby="vence-hoje-titulo">
-        <header className="vence-hoje-card__cabecalho">
-          <Clock3 size={20} aria-hidden="true" />
-          <h2 id="vence-hoje-titulo">Vence hoje · {produtos.length}</h2>
-        </header>
+      <header className="vence-hoje-card__cabecalho">
+        <Clock3 size={20} aria-hidden="true" />
+        <h2 id="vence-hoje-titulo">Vence hoje · {vencemHoje.length}</h2>
+      </header>
 
-        <ul className="vence-hoje-card__lista">
-          {produtos.map((produto) => (
-            <li className="vence-hoje-card__item" key={produto.id}>
+      <ul className="vence-hoje-card__lista">
+        {carregandoListaVenceHoje ? (
+          <li className="vence-hoje-card__item" role="status">
+            Carregando...
+          </li>
+        ) : vencemHoje.length > 0 ? (
+          vencemHoje.map((produto) => (
+            <li className="vence-hoje-card__item" key={produto._id}>
               <Box size={18} aria-hidden="true" />
-              <span className="vence-hoje-card__nome">{produto.nome}</span>
+              <span className="vence-hoje-card__nome">
+                {produto.produto.nome}
+              </span>
               <span className="vence-hoje-card__status">vence hoje</span>
             </li>
-          ))}
-        </ul>
+          ))
+        ) : (
+          <li className="vence-hoje-card__item">
+            Nenhum produto vence hoje.
+          </li>
+        )}
+      </ul>
 
-        <Link className="vence-hoje-card__link" to="/monitoramento">
-          <span>Ver todos</span>
-          <ArrowRight size={18} aria-hidden="true" />
-        </Link>
-      </section>
+      <Link className="vence-hoje-card__link" to="/monitoramento">
+        <span>Ver todos</span>
+        <ArrowRight size={18} aria-hidden="true" />
+      </Link>
+    </section>
   )
 }
 
