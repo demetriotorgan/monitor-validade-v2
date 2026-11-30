@@ -20,6 +20,9 @@
   gap: 10px;
   margin-bottom: 4px;
   color: var(--cor-primaria);
+  padding: 0.5rem;
+  background-color: var(--cor-primaria-clara);
+  border-radius: 10px;
 }
 
 .produtos-alerta__cabecalho h2 {
@@ -37,12 +40,17 @@
 
 .produtos-alerta__item {
   display: flex;
+  justify-content: space-between;
   align-items: center;
   gap: 10px;
-  min-height: 34px;
-  padding: 5px 2px;
+  min-height: 34px;  
   border-bottom: 1px solid #edf1f7;
   font-size: 0.82rem;
+  padding: 1rem 0.5rem 1rem 0.5rem;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  border-radius: 10px;
 }
 
 .produtos-alerta__icone-produto {
@@ -51,6 +59,7 @@
 }
 
 .produtos-alerta__nome {
+  display: flex;
   color: #0f2c66;
   font-weight: 500;
 }

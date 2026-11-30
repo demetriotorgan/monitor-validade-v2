@@ -32,12 +32,15 @@ useEffect(()=>{
         carregandoVencemHoje={carregandoVencemHoje} 
         carregandoAlerta={carregandoAlerta}
         carregandoVencidos={buscandoVencidos}
-        
-        
-
       />
-      <ListaVenceHoje vencemHoje={produtosVenceHoje} carregandoListaVenceHoje={carregandoVencemHoje}/>
-      <ListaProdutosEmAlerta produtosEmAlerta={produtosEmAlerta} carregandoListaAlerta={carregandoAlerta}/>
+      <ListaVenceHoje 
+        vencemHoje={produtosVenceHoje} 
+        carregandoListaVenceHoje={carregandoVencemHoje}
+      />
+      <ListaProdutosEmAlerta 
+        produtosEmAlerta={produtosEmAlerta} 
+        carregandoListaAlerta={carregandoAlerta}
+      />
       <ConfirmacaoBoletim />
       <BotoesDashboard />   
     </div>

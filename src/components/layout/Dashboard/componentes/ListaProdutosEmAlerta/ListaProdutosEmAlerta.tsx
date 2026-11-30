@@ -14,7 +14,7 @@ const ListaProdutosEmAlerta = ({ produtosEmAlerta, carregandoListaAlerta }: List
       <header className="produtos-alerta__cabecalho">
         <AlertTriangle size={20} aria-hidden="true" />
         <h2 id="produtos-alerta-titulo">
-          Em alerta <span>· {produtosEmAlerta.length}</span>
+          Em alerta <span>· {produtosEmAlerta.length} Produto(s)</span>
         </h2>
       </header>
 
@@ -26,15 +26,14 @@ const ListaProdutosEmAlerta = ({ produtosEmAlerta, carregandoListaAlerta }: List
         ) : produtosEmAlerta.length > 0 ? (
           produtosEmAlerta.map((produto) => (
             <li className="produtos-alerta__item" key={produto._id}>
-              <Box className="produtos-alerta__icone-produto" size={18} aria-hidden="true" />
-
-              <span className="produtos-alerta__nome">{produto.produto.nome}</span>
+              <span className="produtos-alerta__nome">
+                <Box className="produtos-alerta__icone-produto" size={18} aria-hidden="true" />
+                {produto.produto.nome}
+              </span>
               <span className="produtos-alerta__prazo">
                 vence em {produto.dias_restantes}{' '}
                 {produto.dias_restantes === 1 ? 'dia' : 'dias'}
               </span>
-
-              <span className="produtos-alerta__indicador" aria-hidden="true" />
             </li>
           ))
         ) : (
