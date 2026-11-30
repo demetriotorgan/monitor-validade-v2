@@ -17,7 +17,7 @@ export const useBuscarProdutosEmAlerta = (): useBuscarProdutosEmAlertaReturn=>{
         try {
             setCarregandoAlertas(true);
             const resposta = await api.get<RespostaValidade>('/com-status?apenas_alerta=true');
-            const dados = resposta.data?.dados || [];
+            const dados = (resposta.data?.dados ?? []).filter((registro)=> !registro.venceHoje)
             setProdutosEmAlerta(dados);
         } catch (error) {
             console.error('Erro ao listar produtos em alerta')

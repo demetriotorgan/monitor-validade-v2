@@ -31,3 +31,11 @@ export interface RespostaValidade{
     sucesso:boolean;
     dados: RegistroValidade[];
 }
+
+export interface RespostaApi<T> {
+  sucesso: boolean;
+  dados: T;
+}
+
+export type RespostaValidadeLista = RespostaApi<RegistroValidade[]>;
+export type RespostaValidadeIndividual = RespostaApi<RegistroValidade>;

@@ -26,7 +26,10 @@ const ListaProdutosEmAlerta = ({ produtosEmAlerta, carregandoListaAlerta }: List
         ) : produtosEmAlerta.length > 0 ? (
           produtosEmAlerta.map((produto) => (
             <li className="produtos-alerta__item" key={produto._id}>
-              <span className="produtos-alerta__nome">
+              <Link
+                  className="vence-hoje-card__item-link"
+                  to={`/validade/${produto._id}`}>
+              <span className="produtos-alerta__nome">                
                 <Box className="produtos-alerta__icone-produto" size={18} aria-hidden="true" />
                 {produto.produto.nome}
               </span>
@@ -34,6 +37,7 @@ const ListaProdutosEmAlerta = ({ produtosEmAlerta, carregandoListaAlerta }: List
                 vence em {produto.dias_restantes}{' '}
                 {produto.dias_restantes === 1 ? 'dia' : 'dias'}
               </span>
+              </Link>
             </li>
           ))
         ) : (

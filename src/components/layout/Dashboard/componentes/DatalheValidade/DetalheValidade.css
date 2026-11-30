@@ -1,0 +1,185 @@
+.detalhe-validade {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-5);
+  width: 100%;
+  padding: var(--espacamento-4);
+}
+
+.detalhe-validade__voltar {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--espacamento-2);
+  color: var(--cor-primaria);
+  font-size: var(--tamanho-texto-sm);
+  font-weight: 600;
+  background-color: var(--cor-primaria);
+  color: #fff;
+  padding: 0.4rem;
+  border-radius: 10px;  
+}
+
+.detalhe-validade__voltar:hover,
+.detalhe-validade__voltar:focus-visible {
+  color: var(--cor-primaria-escura);
+}
+
+.detalhe-validade__cabecalho {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacamento-4);
+}
+
+.detalhe-validade__icone {
+  display: flex;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: var(--cor-primaria);
+  background-color: var(--cor-primaria-clara);
+  border-radius: var(--raio-borda-lg);
+}
+
+.detalhe-validade__titulo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espacamento-1);
+  min-width: 0;
+}
+
+.detalhe-validade__sobretitulo {
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.detalhe-validade__titulo h1 {
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-size: var(--tamanho-texto-xl);
+}
+
+.detalhe-validade__status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: var(--espacamento-2);
+  padding: var(--espacamento-1) var(--espacamento-3);
+  border-radius: var(--raio-borda-full);
+  font-size: var(--tamanho-texto-xs);
+  font-weight: 700;
+}
+
+.detalhe-validade__status--espera {
+  color: var(--cor-info);
+  background-color: #cffafe;
+}
+
+.detalhe-validade__status--alerta {
+  color: #854d0e;
+  background-color: var(--cor-alerta-clara);
+}
+
+.detalhe-validade__status--vencido {
+  color: var(--cor-erro);
+  background-color: var(--cor-erro-clara);
+}
+
+.detalhe-validade__status--encerrado {
+  color: var(--cor-texto-secundario);
+  background-color: #f1f5f9;
+}
+
+.detalhe-validade__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-4);
+  padding: var(--espacamento-5);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda-lg);
+  box-shadow: var(--sombra-sm);
+}
+
+.detalhe-validade__secao-titulo {
+  margin: 0;
+  font-size: var(--tamanho-texto-base);
+  font-weight: 700;
+}
+
+.detalhe-validade__grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espacamento-4);
+}
+
+.detalhe-validade__campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-1);
+  min-width: 0;
+  padding-bottom: var(--espacamento-3);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.detalhe-validade__campo:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.detalhe-validade__rotulo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacamento-2);
+  color: var(--cor-texto-secundario);
+  font-size: var(--tamanho-texto-xs);
+  font-weight: 600;
+}
+
+.detalhe-validade__valor {
+  overflow-wrap: anywhere;
+  color: var(--cor-texto);
+  font-size: var(--tamanho-texto-sm);
+  font-weight: 600;
+}
+
+.detalhe-validade__valor--id {
+  color: var(--cor-texto-secundario);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--tamanho-texto-xs);
+}
+
+.detalhe-validade__mensagem {
+  padding: var(--espacamento-4);
+  color: var(--cor-texto-secundario);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda-md);
+}
+
+.detalhe-validade__mensagem--erro {
+  color: var(--cor-erro);
+  background-color: var(--cor-erro-clara);
+  border-color: transparent;
+}
+
+@media (min-width: 640px) {
+  .detalhe-validade {
+    gap: var(--espacamento-6);
+    padding: var(--espacamento-6);
+  }
+
+  .detalhe-validade__grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detalhe-validade__campo--amplo {
+    grid-column: 1 / -1;
+  }
+}

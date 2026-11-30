@@ -53,6 +53,15 @@
   border-radius: 10px;
 }
 
+.vence-hoje-card__item-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
 .produtos-alerta__icone-produto {
   flex: 0 0 auto;
   color: var(--cor-primaria);
