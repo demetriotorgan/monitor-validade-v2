@@ -14,3 +14,15 @@ export function formatarDataIso(dataIso: string): string {
   return `${dia}/${mes}/${ano}`;
 }
 
+export const formatarDataHora = (valor?: string) => {
+  if (!valor) return 'Não informado';
+
+  const data = new Date(valor);
+
+  if (Number.isNaN(data.getTime())) return 'Não informado';
+
+  return new Intl.DateTimeFormat('pt-BR', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+  }).format(data);
+};
