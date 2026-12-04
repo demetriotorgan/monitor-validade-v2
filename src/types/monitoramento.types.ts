@@ -1,7 +1,7 @@
 import type { TipoResultado } from "../components/layout/Mensagem/Resultado";
-import type { RegistroValidade } from "./validade.types";
+import type { RegistroValidade, StatusValidade } from "./registroValidade.types"; 
 
-export type StatusFiltro = RegistroValidade['validade'];
+export type StatusFiltro = StatusValidade;
 
 export const MAPEAMENTO_STATUS: Record<StatusFiltro, string> = {
   espera: 'espera',
@@ -35,11 +35,5 @@ export interface useBuscarValidadesReturn {
     setStatusFiltro: (status: StatusFiltro) => void;
     carregando: boolean;
     erro: string | null;
-    recarregar: () => Promise<void>
-    encerrarRegistro: (id: string) => Promise<void>;
-    encerrandoId: string | null;
-    resultado: ResultadoState | null;
-    fecharResultado: ()=>void;
-    deletarRegistro:(id:string) => Promise<void>;
-    deletandoId: string | null;
+    recarregar: () => Promise<void>    
 }

@@ -2,7 +2,7 @@ import { useParams } from 'react-router-dom';
 import { CalendarDays, Clock3, QrCode } from 'lucide-react';
 import './DetalheValidade.css';
 
-import {formatarDataHora, formatarDataIso } from '../../../../../utils/datas/formatarData';
+import { formatarDataHora, formatarDataIso } from '../../../../../utils/datas/formatarData';
 import { useDetalheValidade } from '../../../../../hooks/useDetalheValidade';
 import EstadosDetalhe from './componentes/EstadosDetalhe';
 import CabecalhoDetalhe from './componentes/CabecalhoDetalhe';
@@ -88,7 +88,7 @@ const DetalheValidade = () => {
           amplo
         />
 
-        {'dias_restantes' in registro && typeof registro.dias_restantes === 'number' && (
+        {registro.dias_restantes !== null && (
           <CampoDetalhe rotulo="Dias restantes" valor={registro.dias_restantes} />
         )}
 

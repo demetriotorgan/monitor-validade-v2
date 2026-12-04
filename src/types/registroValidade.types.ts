@@ -24,7 +24,7 @@ export interface RegistroValidade {
   dentro_do_periodo_alerta: boolean
   data_inicio_alerta: string
   venceHoje: boolean
-  dias_restantes: number
+  dias_restantes: number | null;
 }
 
 export interface RespostaValidade{

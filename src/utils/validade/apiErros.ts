@@ -8,6 +8,17 @@ export type ErroBrutoAPI = {
   mensagem: string;
 };
 
+export type ErroOperacao = {
+  statusCode: number;
+  codigo: string;
+  mensagem: string;
+  terminal: boolean; // true para JA_ENCERRADO / JA_VENCIDO
+};
+
+export type ResultadoAcao =
+  | { sucesso: true }
+  | { sucesso: false; erro: ErroOperacao };
+
 export function extrairErroDoBackend(error: unknown): ErroBrutoAPI {
   if (isAxiosError(error)) {
     const corpo = error.response?.data as {
@@ -42,4 +53,24 @@ export class ErroRequisicao extends Error {
     this.codigo = codigo;
     this.statusCode = statusCode;
   }
+}
+
+// utils/validade/apiErros.ts
+export const CODIGOS_TERMINAIS = new Set(['JA_ENCERRADO', 'JA_VENCIDO']);
+
+export function classificarErroOperacao(error: unknown): ErroOperacao {
+  if (error instanceof ErroRequisicao) {
+    return {
+      statusCode: error.statusCode,
+      codigo: error.codigo,
+      mensagem: error.message,
+      terminal: CODIGOS_TERMINAIS.has(error.codigo),
+    };
+  }
+  return {
+    statusCode: 0,
+    codigo: 'ERRO_DESCONHECIDO',
+    mensagem: 'Não foi possível concluir a operação.',
+    terminal: false,
+  };
 }

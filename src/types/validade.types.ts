@@ -1,5 +1,3 @@
-import type { Produto } from "./produto.types";
-
 /**
  * Classificação textual retornada pela IA.
  */
@@ -103,22 +101,5 @@ export interface ValidadeData {
 
 export interface Alerta {
   dias_antecedencia: number;
-}
-
-export interface RegistroValidade {
-  _id: string;
-  data: ValidadeData;
-  produto: Produto;
-  alerta: Alerta;
-  criadoEm: string;
-  atualizadoEm: string;
-  validade: 'espera' | 'alerta' | 'vencido' | 'encerrado';
-  dentro_do_periodo_alerta: boolean;
-  dias_restantes: number | null;
-}
-
-export interface ApiResponse {
-  sucesso: boolean;
-  dados: RegistroValidade[];
 }
 

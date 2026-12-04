@@ -26,3 +26,32 @@ export const corrigirValidade = async (
     throw new ErroRequisicao(mensagem, codigo, statusCode);
   }
 };
+
+// Tipo da resposta do PATCH /:id/encerrar (contrato do controller)
+export type EncerrarValidadeResponse = {
+  sucesso: boolean;
+  mensagem: string;
+  dados: RegistroValidade; // já com validade: 'encerrado'
+};
+
+export const encerrarValidade = async (id: string): Promise<RegistroValidade> => {
+  try {
+    const resposta = await api.patch<EncerrarValidadeResponse>(`/${id}/encerrar`);
+    return resposta.data.dados;
+  } catch (error) {
+    const { codigo, mensagem, statusCode } = extrairErroDoBackend(error);
+    throw new ErroRequisicao(mensagem, codigo, statusCode);
+  }
+};
+
+// Documentação do contrato real (não usado como retorno do serviço):
+// { sucesso: true, mensagem: 'Validade deletada com sucesso', dados: <documento bruto .lean()> }
+
+export const deletarValidade = async (id: string): Promise<void> => {
+  try {
+    await api.delete(`/deletarValidade/${id}`);
+  } catch (error) {
+    const { codigo, mensagem, statusCode } = extrairErroDoBackend(error);
+    throw new ErroRequisicao(mensagem, codigo, statusCode);
+  }
+};

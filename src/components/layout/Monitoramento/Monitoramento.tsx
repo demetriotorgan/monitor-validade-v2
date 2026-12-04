@@ -1,36 +1,89 @@
 import './Monitoramento.css';
 import { Calendar, Pencil, CheckCircle, Trash2, TriangleAlert, CalendarCheck2, PackageOpen } from 'lucide-react';
-import type { RegistroValidade } from '../../../types/validade.types';
 import { formatarDataIso } from '../../../utils/datas/formatarData';
 import { useBuscarValidades } from '../../../hooks/useBuscarValidades';
-import { COR_STATUS, LABEL_STATUS, type StatusFiltro } from '../../../types/monitoramento.types';
+import { COR_STATUS, LABEL_STATUS, type ResultadoState, type StatusFiltro } from '../../../types/monitoramento.types';
 import Resultado from '../Mensagem/Resultado';
 import Spinner from '../Spinner/Spinner';
 import { MENSAGEM_VAZIO } from '../../../utils/statusMensagem/statusMensagem';
+import { useEncerrarValidade } from '../../../hooks/useEncerrarValidade';
+import { useDeletarValidade } from '../../../hooks/useDeletarValidade';
+import { useCallback, useEffect, useState } from 'react';
+import { useEditarValidade } from '../../../hooks/useEditarValidade';
+import type { RegistroValidade } from '../../../types/registroValidade.types';
+import type { AtualizarValidadeDTO } from '../../../types/editar.validade.types';
+import ModalEditarValidade from '../Dashboard/componentes/DatalheValidade/componentes/ModalEditarValidade';
 
 
 const Monitoramento = () => {
-  const {
-    registros,
-    statusFiltro,
-    setStatusFiltro,
-    carregando,
-    erro,
-    encerrarRegistro,
-    encerrandoId,
-    resultado,
-    fecharResultado,
-    deletandoId,
-    deletarRegistro } = useBuscarValidades();
+const {registros, statusFiltro, setStatusFiltro, carregando, erro, recarregar} = useBuscarValidades();
+const { encerrar, encerrandoId } = useEncerrarValidade();
+const { deletar, deletandoId } = useDeletarValidade();
 
-  const handleEditar = (registro: RegistroValidade) => {
-    console.log('Editar registro:', registro._id);
-  };
+ // ← edit
+  const { salvar, salvando, erro: erroEdicao, limparErro } = useEditarValidade();
+  const [registroEmEdicao, setRegistroEmEdicao] = useState<RegistroValidade | null>(null);
 
-  const handleDeletar = (registro: RegistroValidade) => {
-    if (registro.validade === 'encerrado' || registro.validade === 'vencido') return;
-    deletarRegistro(registro._id);
-  };
+
+const [resultado, setResultado] = useState<ResultadoState | null>(null);
+const fecharResultado = useCallback(() => setResultado(null), []);
+
+const aoEncerrar = async (id: string) => {
+  if (!window.confirm('Deseja realmente encerrar este registro de validade?')) return;
+
+  const desfecho = await encerrar(id);
+  if (desfecho.sucesso) {
+    setResultado({ mensagem: 'Registro encerrado com sucesso', tipo: 'sucesso' });
+    await recarregar();
+  } else {
+    setResultado({ mensagem: desfecho.erro.mensagem, tipo: 'erro' });
+    if (desfecho.erro.terminal) await recarregar(); // sincroniza: backend já mudou o status
+  }
+};
+
+const aoDeletar = async (id: string) => {
+  if (!window.confirm('Deseja realmente excluir este registro de validade?')) return;
+
+  const desfecho = await deletar(id);
+  if (desfecho.sucesso) {
+    setResultado({ mensagem: 'Registro excluído com sucesso', tipo: 'sucesso' });
+    await recarregar();
+  } else {
+    setResultado({ mensagem: desfecho.erro.mensagem, tipo: 'erro' });
+    if (desfecho.erro.terminal) await recarregar();
+  }
+};
+
+ // ← edit: abrir/fechar
+  const abrirEdicao = useCallback((registro: RegistroValidade) => {
+    limparErro();
+    setRegistroEmEdicao(registro);
+  }, [limparErro]);
+
+  const fecharEdicao = useCallback(() => {
+    setRegistroEmEdicao(null);
+    limparErro();
+  }, [limparErro]);
+
+   const aoConfirmarEdicao = useCallback(async (dto: AtualizarValidadeDTO) => {
+    if (!registroEmEdicao) return;
+
+    const dados = await salvar(registroEmEdicao._id, dto);
+    if (dados) {
+      setRegistroEmEdicao(null);
+      limparErro();
+      setResultado({ mensagem: 'Validade corrigida com sucesso.', tipo: 'sucesso' });
+      await recarregar();
+    }
+    // falha: mantém modal aberto → `erroEdicao` renderiza no campo correto
+  }, [salvar, registroEmEdicao, limparErro, recarregar]);
+
+    // ← edit: erro terminal sincroniza a lista
+  useEffect(() => {
+    if (erroEdicao?.terminal) {
+      void recarregar();
+    }
+  }, [erroEdicao?.terminal, recarregar]);
 
   return (
     <div className="monitoramento">
@@ -115,8 +168,8 @@ const Monitoramento = () => {
                   <button
                     type="button"
                     title={estaBloqueado ? 'Registro vencido ou encerrado não pode ser editado' : 'Editar'}
-                    disabled={estaBloqueado}
-                    onClick={() => handleEditar(registro)}
+                    disabled={estaBloqueado}   
+                    onClick={() => abrirEdicao(registro)} // ← edit                 
                   >
                     <Pencil size={18} />
                   </button>
@@ -125,7 +178,7 @@ const Monitoramento = () => {
                     type="button"
                     title={estaBloqueado ? 'Registro vencido ou encerrado não pode ser encerrado' : 'Encerrar'}
                     disabled={estaBloqueado || estaEncerrandoAgora}
-                    onClick={() => encerrarRegistro(registro._id)}
+                    onClick={() => aoEncerrar(registro._id)}
                   >
                     <CheckCircle size={18} />
                   </button>
@@ -134,7 +187,7 @@ const Monitoramento = () => {
                     type="button"
                     title={estaBloqueado ? 'Registro vencido ou encerrado não pode ser excluído' : 'Deletar'}
                     disabled={estaBloqueado}
-                    onClick={() => handleDeletar(registro)}
+                    onClick={() => aoDeletar(registro._id)}
                   >
                     <Trash2 size={18} />
                   </button>
@@ -145,6 +198,19 @@ const Monitoramento = () => {
 
           )}
       </div>
+          {registroEmEdicao && (
+        <ModalEditarValidade
+          key={registroEmEdicao._id} // garante remount ao trocar de registro
+          aoFechar={fecharEdicao}
+          aoConfirmar={aoConfirmarEdicao}
+          valorInicial={{
+            data_iso: registroEmEdicao.data.data_iso,
+            dias_antecedencia: registroEmEdicao.alerta.dias_antecedencia,
+          }}
+          salvando={salvando}
+          erro={erroEdicao}
+        />
+      )}
     </div>
   );
 };
