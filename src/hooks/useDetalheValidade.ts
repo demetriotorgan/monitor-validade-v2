@@ -8,58 +8,38 @@ type RetornoUseDetalheValidade = {
     registro: RegistroValidade | null;
     carregando: boolean;
     erro: string | null;
-    recarregar: () => void; // útil para o modal na próxima fase
+    recarregar: () => Promise<void>;
 };
 
 export const useDetalheValidade = (registroId: string | undefined): RetornoUseDetalheValidade => {
     const [registro, setRegistro] = useState<RegistroValidade | null>(null);
     const [carregando, setCarregando] = useState(true);
-    const [erro, setErro] = useState<string | null>(null);
-    const [versao, setVersao] = useState(0);
+    const [erro, setErro] = useState<string | null>(null);    
 
-    const recarregar = useCallback(() => {
-        setVersao((atual) => atual + 1)
-    }, []);
+    const recarregar = useCallback(async () => {
+    if (!registroId) {
+        setErro('Identificador do registro não informado');
+        setCarregando(false);
+        return;
+    }
 
-    useEffect(() => {
-        let ativo = true;
+    setCarregando(true);
+    setErro(null);
 
-        if (!registroId) {
-            setErro('Identificador do registro não informado');
-            setCarregando(false);
-            return;
-        }
+    try {
+        const dados = await buscarValidadePorId(registroId);
+        setRegistro(dados);
+    } catch (error) {
+        const { mensagem } = extrairErroDoBackend(error);
+        setErro(mensagem);
+    } finally {
+        setCarregando(false);
+    }
+}, [registroId]);
 
-        const buscar = async () => {
-            setCarregando(true);
-            setErro(null);
-
-            try {
-                const dados = await buscarValidadePorId(registroId);
-
-                if (ativo) {
-                    setRegistro(dados);
-                }
-            } catch (error) {
-                console.error('Erro ao carregar os detalhes do registro:', error);
-                if (ativo) {
-                    const { mensagem } = extrairErroDoBackend(error);
-                    setErro(mensagem);
-                }                
-            } finally {
-                if (ativo) {
-                    setCarregando(false);
-                }
-            }
-        };
-
-        buscar();
-
-        return () => {
-            ativo = false;
-        };
-    }, [registroId, versao])
-
+useEffect(() => {
+    void recarregar();
+}, [recarregar]);
 
     return {
         registro,

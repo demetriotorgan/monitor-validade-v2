@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { CalendarDays, Clock3, QrCode } from 'lucide-react';
 import './DetalheValidade.css';
 
@@ -13,6 +13,11 @@ import { useEditarValidade } from '../../../../../hooks/useEditarValidade';
 import { useState } from 'react';
 import type { AtualizarValidadeDTO } from '../../../../../types/editar.validade.types';
 import ModalEditarValidade from './componentes/ModalEditarValidade';
+import type { ResultadoState } from '../../../../../types/monitoramento.types';
+import { useEncerrarValidade } from '../../../../../hooks/useEncerrarValidade';
+
+import Spinner from '../../../Spinner/Spinner';
+import Resultado from '../../../Mensagem/Resultado';
 
 
 const DetalheValidade = () => {
@@ -20,7 +25,12 @@ const DetalheValidade = () => {
   const { registro, carregando, erro, recarregar } = useDetalheValidade(registroId);
   const { salvar, salvando, erro: erroEditar, limparErro } = useEditarValidade()
 
+  const { encerrar, encerrandoId, encerrandoValidade } = useEncerrarValidade();
+  const navigate = useNavigate();
+
   const [modalAberto, setModalAberto] = useState(false);
+
+  const [resultado, setResultado] = useState<ResultadoState | null>(null);
 
   if (carregando || erro || !registro || !registroId) {
     return <EstadosDetalhe carregando={carregando} erro={erro} />;
@@ -41,15 +51,52 @@ const DetalheValidade = () => {
 
     if (dados) {
       fecharModal();
-      recarregar(); // refaz o GET para o detalhe exibir os valores atualizados
+      await recarregar(); // refaz o GET para o detalhe exibir os valores atualizados
     }
     // se dados === null, o erro já está no state e o modal continua aberto
   };
 
+  const fecharResultado = () => setResultado(null);
+
+  //---Encerramento de validade
+  const aoEncerrar = async (id: string) => {
+    if (!window.confirm('Deseja realmente encerrar este registro de validade?')) return;
+
+    const desfecho = await encerrar(id);
+
+    if (desfecho.sucesso) {
+      navigate('/', {
+        state: { mensagem: 'Registro encerrado com sucesso', tipo: 'sucesso' },
+      });
+    } else {
+      setResultado({ mensagem: desfecho.erro.mensagem, tipo: 'erro' });
+      if (desfecho.erro.terminal) await recarregar();
+    }
+  };
+
+  const estaBloqueado = registro.validade === 'encerrado' || registro.validade === 'vencido';
+  const encerrando = encerrandoId === registroId;
+
+
   return (
     <main className="detalhe-validade">
+
+      <Spinner loading={encerrandoValidade} />
+
+      <Resultado
+        mensagem={resultado?.mensagem ?? ''}
+        tipo={resultado?.tipo ?? 'erro'}
+        onClose={fecharResultado}
+      />
+
       <CabecalhoDetalhe registro={registro} />
-      <AcoesDetalhe onEditar={abrirModal} />
+
+      <AcoesDetalhe
+        onEditar={abrirModal}
+        onEncerrar={() => aoEncerrar(registroId)}
+        encerrando={encerrando}
+        bloqueado={estaBloqueado}
+      />
 
       <CardDetalhe id="dados-produto" titulo="Produto">
         <CampoDetalhe rotulo="Nome do produto" valor={registro.produto.nome} />

@@ -5,15 +5,18 @@ import { classificarErroOperacao, type ResultadoAcao } from "../utils/validade/a
 export type RetornoUseEncerrarValidade = {
   encerrar: (id: string) => Promise<ResultadoAcao>;
   encerrandoId: string | null;
+  encerrandoValidade: boolean;
 };
 
 export const useEncerrarValidade = (): RetornoUseEncerrarValidade => {
   const [encerrandoId, setEncerrandoId] = useState<string | null>(null);
+  const [encerrandoValidade, setEncerrandoValidade] = useState<boolean>(false);
 
   const encerrar = useCallback(async (id: string): Promise<ResultadoAcao> => {
     setEncerrandoId(id);
 
     try {
+      setEncerrandoValidade(true);
       await encerrarValidade(id);
       return { sucesso: true };
     } catch (error) {
@@ -21,8 +24,9 @@ export const useEncerrarValidade = (): RetornoUseEncerrarValidade => {
       return { sucesso: false, erro: classificarErroOperacao(error) };
     } finally {
       setEncerrandoId(null);
+      setEncerrandoValidade(false);
     }
   }, []);
 
-  return { encerrar, encerrandoId };
+  return { encerrar, encerrandoId, encerrandoValidade };
 };
