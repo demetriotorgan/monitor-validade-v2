@@ -161,10 +161,10 @@ const ModalEditarValidade = ({
           </div>
 
           <footer className="modal-rodape">
-            <button type="button" onClick={aoFechar} disabled={salvando}>
+            <button className="modal-botao-cancelar" type="button" onClick={aoFechar} disabled={salvando}>
               Cancelar
             </button>
-            <button type="submit" className="modal-salvar" disabled={bloqueado}>
+            <button type="submit" className="modal-botao-salvar" disabled={bloqueado}>
               {salvando ? "Salvando…" : "Salvar"}
             </button>
           </footer>

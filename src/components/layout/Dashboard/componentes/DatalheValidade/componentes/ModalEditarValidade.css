@@ -68,3 +68,16 @@
   font-size: 0.875rem;
   margin: 0 0 1rem;
 }
+
+.modal-botao-cancelar{
+  background-color: var(--cor-primaria-clara);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+}
+
+.modal-botao-salvar{
+  background-color: var(--cor-primaria);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  color:#fff
+}
