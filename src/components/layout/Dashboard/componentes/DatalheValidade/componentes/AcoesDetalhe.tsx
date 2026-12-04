@@ -1,6 +1,11 @@
 import { CheckCircle, Pencil, Trash2 } from "lucide-react"
 
-const AcoesDetalhe = () => {
+type AcoesDetalheProps = {
+  onEditar: () => void;
+};
+
+
+const AcoesDetalhe = ({onEditar}: AcoesDetalheProps) => {
   return (
      <section className="detalhe-validade__acoes">
         <button
@@ -8,6 +13,7 @@ const AcoesDetalhe = () => {
           className="botao-acao botao-acao--editar"
           aria-label="Editar"
           title="Editar"
+          onClick={onEditar}
         >
           <Pencil size={20} />
         </button>

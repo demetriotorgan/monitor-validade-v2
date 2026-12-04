@@ -2,27 +2,54 @@ import { useParams } from 'react-router-dom';
 import { CalendarDays, Clock3, QrCode } from 'lucide-react';
 import './DetalheValidade.css';
 
-import { formatarData, formatarDataHora } from '../../../../../utils/datas/formatarData';
+import {formatarDataHora, formatarDataIso } from '../../../../../utils/datas/formatarData';
 import { useDetalheValidade } from '../../../../../hooks/useDetalheValidade';
 import EstadosDetalhe from './componentes/EstadosDetalhe';
 import CabecalhoDetalhe from './componentes/CabecalhoDetalhe';
 import AcoesDetalhe from './componentes/AcoesDetalhe';
 import CardDetalhe from './componentes/CardDetalhe';
 import CampoDetalhe from './componentes/CampoDetalhe';
+import { useEditarValidade } from '../../../../../hooks/useEditarValidade';
+import { useState } from 'react';
+import type { AtualizarValidadeDTO } from '../../../../../types/editar.validade.types';
+import ModalEditarValidade from './componentes/ModalEditarValidade';
 
 
 const DetalheValidade = () => {
   const { registroId } = useParams<{ registroId: string }>();
-  const { registro, carregando, erro } = useDetalheValidade(registroId);
+  const { registro, carregando, erro, recarregar } = useDetalheValidade(registroId);
+  const { salvar, salvando, erro: erroEditar, limparErro } = useEditarValidade()
 
-  if (carregando || erro || !registro) {
+  const [modalAberto, setModalAberto] = useState(false);
+
+  if (carregando || erro || !registro || !registroId) {
     return <EstadosDetalhe carregando={carregando} erro={erro} />;
   }
+
+  const abrirModal = () => {
+    limparErro();
+    setModalAberto(true);
+  }
+
+  const fecharModal = () => {
+    limparErro();
+    setModalAberto(false);
+  }
+
+  const aoConfirmar = async (dto: AtualizarValidadeDTO) => {
+    const dados = await salvar(registroId, dto);
+
+    if (dados) {
+      fecharModal();
+      recarregar(); // refaz o GET para o detalhe exibir os valores atualizados
+    }
+    // se dados === null, o erro já está no state e o modal continua aberto
+  };
 
   return (
     <main className="detalhe-validade">
       <CabecalhoDetalhe registro={registro} />
-      <AcoesDetalhe />
+      <AcoesDetalhe onEditar={abrirModal} />
 
       <CardDetalhe id="dados-produto" titulo="Produto">
         <CampoDetalhe rotulo="Nome do produto" valor={registro.produto.nome} />
@@ -32,7 +59,7 @@ const DetalheValidade = () => {
           valor={registro.produto.codigoBarras || 'Não informado'}
         />
         <CampoDetalhe
-          rotulo="ID do produto"
+          rotulo="ID do Produto"
           valor={registro.produto._id_produto}
           amplo
           tipoValor="id"
@@ -43,7 +70,7 @@ const DetalheValidade = () => {
         <CampoDetalhe
           rotulo="Data de validade"
           icone={<CalendarDays size={15} aria-hidden="true" />}
-          valor={registro.data.data_original || formatarData(registro.data.data_iso)}
+          valor={formatarDataIso(registro.data.data_iso)}
         />
         <CampoDetalhe rotulo="Vence hoje" valor={registro.venceHoje ? 'Sim' : 'Não'} />
         <CampoDetalhe
@@ -52,7 +79,7 @@ const DetalheValidade = () => {
         />
         <CampoDetalhe
           rotulo="Início do período de alerta"
-          valor={formatarData(registro.data_inicio_alerta)}
+          valor={formatarDataIso(registro.data_inicio_alerta)}
         />
         <CampoDetalhe
           rotulo="Último envio de alerta"
@@ -77,6 +104,19 @@ const DetalheValidade = () => {
         <CampoDetalhe rotulo="Criado em" valor={formatarDataHora(registro.criadoEm)} />
         <CampoDetalhe rotulo="Atualizado em" valor={formatarDataHora(registro.atualizadoEm)} />
       </CardDetalhe>
+
+      {modalAberto && (
+        <ModalEditarValidade
+          aoFechar={fecharModal}
+          aoConfirmar={aoConfirmar}
+          valorInicial={{
+            data_iso: registro.data.data_iso,              // ← canonical, NÃO data_original
+            dias_antecedencia: registro.alerta.dias_antecedencia,
+          }}
+          salvando={salvando}
+          erro={erroEditar}
+        />
+      )}
     </main>
   );
 };

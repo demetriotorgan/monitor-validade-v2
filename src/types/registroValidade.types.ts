@@ -39,3 +39,7 @@ export interface RespostaApi<T> {
 
 export type RespostaValidadeLista = RespostaApi<RegistroValidade[]>;
 export type RespostaValidadeIndividual = RespostaApi<RegistroValidade>;
+
+// Campo do formulário que deve exibir o erro
+export type CampoComErro = 'data' | 'alerta' | 'geral';
+

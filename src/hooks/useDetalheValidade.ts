@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import type { RegistroValidade } from "../types/registroValidade.types";
 import { buscarValidadePorId } from "../services/validade.service";
+import { extrairErroDoBackend } from "../utils/validade/apiErros";
+
 
 type RetornoUseDetalheValidade = {
     registro: RegistroValidade | null;
@@ -23,8 +25,8 @@ export const useDetalheValidade = (registroId: string | undefined): RetornoUseDe
         let ativo = true;
 
         if (!registroId) {
-            setErro('Identificador do registor não informado');
-            setCarregando(true);
+            setErro('Identificador do registro não informado');
+            setCarregando(false);
             return;
         }
 
@@ -40,10 +42,10 @@ export const useDetalheValidade = (registroId: string | undefined): RetornoUseDe
                 }
             } catch (error) {
                 console.error('Erro ao carregar os detalhes do registro:', error);
-
                 if (ativo) {
-                    setErro('Não foi possível carregar os detalhes do registro.');
-                }
+                    const { mensagem } = extrairErroDoBackend(error);
+                    setErro(mensagem);
+                }                
             } finally {
                 if (ativo) {
                     setCarregando(false);
