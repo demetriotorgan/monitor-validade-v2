@@ -18,6 +18,7 @@ import { useEncerrarValidade } from '../../../../../hooks/useEncerrarValidade';
 
 import Spinner from '../../../Spinner/Spinner';
 import Resultado from '../../../Mensagem/Resultado';
+import { useDeletarValidade } from '../../../../../hooks/useDeletarValidade';
 
 
 const DetalheValidade = () => {
@@ -26,6 +27,11 @@ const DetalheValidade = () => {
   const { salvar, salvando, erro: erroEditar, limparErro } = useEditarValidade()
 
   const { encerrar, encerrandoId, encerrandoValidade } = useEncerrarValidade();
+  
+  const { deletar, deletandoId } = useDeletarValidade();  
+  const excluindo = deletandoId === registroId;
+  const excluindoValidade = deletandoId !== null; // para o Spinner
+
   const navigate = useNavigate();
 
   const [modalAberto, setModalAberto] = useState(false);
@@ -77,11 +83,27 @@ const DetalheValidade = () => {
   const estaBloqueado = registro.validade === 'encerrado' || registro.validade === 'vencido';
   const encerrando = encerrandoId === registroId;
 
+  // ---Excluindo Registro
+  const aoExcluir = async (id: string) => {
+  if (!window.confirm('Deseja realmente excluir este registro de validade? Esta ação não pode ser desfeita.')) return;
+
+  const desfecho = await deletar(id);
+
+  if (desfecho.sucesso) {
+    navigate('/', {
+      state: { mensagem: 'Registro excluído com sucesso', tipo: 'sucesso' },
+    });
+  } else {
+    setResultado({ mensagem: desfecho.erro.mensagem, tipo: 'erro' });
+    if (desfecho.erro.terminal) await recarregar();
+  }
+};
+
 
   return (
     <main className="detalhe-validade">
 
-      <Spinner loading={encerrandoValidade} />
+      <Spinner loading={encerrandoValidade || excluindoValidade} />
 
       <Resultado
         mensagem={resultado?.mensagem ?? ''}
@@ -94,6 +116,8 @@ const DetalheValidade = () => {
       <AcoesDetalhe
         onEditar={abrirModal}
         onEncerrar={() => aoEncerrar(registroId)}
+        onExcluir={() => aoExcluir(registroId)}
+        excluindo={excluindo}
         encerrando={encerrando}
         bloqueado={estaBloqueado}
       />

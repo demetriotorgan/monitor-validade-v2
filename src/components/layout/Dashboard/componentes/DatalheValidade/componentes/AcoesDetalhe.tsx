@@ -3,12 +3,14 @@ import { CheckCircle, Pencil, Trash2 } from "lucide-react"
 type AcoesDetalheProps = {
   onEditar: () => void;
   onEncerrar: () => void;
+  onExcluir?: () => void;
   encerrando: boolean;
+  excluindo: boolean;
   bloqueado: boolean;
 };
 
 
-const AcoesDetalhe = ({onEditar, onEncerrar, encerrando, bloqueado}: AcoesDetalheProps) => {
+const AcoesDetalhe = ({onEditar, onEncerrar, onExcluir, encerrando, excluindo, bloqueado}: AcoesDetalheProps) => {
   return (
      <section className="detalhe-validade__acoes">
         <button
@@ -36,7 +38,8 @@ const AcoesDetalhe = ({onEditar, onEncerrar, encerrando, bloqueado}: AcoesDetalh
           className="botao-acao botao-acao--excluir"
           aria-label="Excluir"
           title="Excluir"
-          disabled={bloqueado}
+          disabled={bloqueado || excluindo}
+          onClick={onExcluir}
         >
           <Trash2 size={20} />
         </button>
